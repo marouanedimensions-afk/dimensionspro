@@ -302,7 +302,7 @@ async function uploadProjectCover(index) {
     input.click();
 }
 
-async function addPDFToProject(index, btn) {
+async function addPDFToProject(index, btn, folderId = null) {
     const input = document.createElement('input'); input.type = 'file'; input.accept = '.pdf';
     input.onchange = async function() {
         const file = this.files[0]; if (!file) return;
@@ -318,6 +318,8 @@ async function addPDFToProject(index, btn) {
 
             // Ajouter les métadonnées
             const planMeta = { 
+                id: 'pdf_' + Date.now() + Math.random().toString(36).substr(2, 5),
+                folderId: folderId,
                 name: file.name, 
                 type: file.type,
                 size: file.size,
@@ -371,7 +373,15 @@ async function addPDFToProject(index, btn) {
             if (typeof saveProjectToFirestore === 'function') saveProjectToFirestore(projects[index]);
 
             btn.closest('.fixed').remove(); 
-            showProjectDetail(index);
+            if (folderId) {
+                // Import depuis un dossier : rafraîchir la fiche projet puis rouvrir le dossier
+                const ancienneFiche = document.getElementById('project-detail-screen');
+                if (ancienneFiche) ancienneFiche.remove();
+                showProjectDetail(index);
+                openFolderView(index, folderId);
+            } else {
+                showProjectDetail(index);
+            }
         };
         reader.readAsDataURL(file);
     };

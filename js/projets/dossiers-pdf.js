@@ -178,12 +178,17 @@
     <button onclick="exportFolder(${projectIndex}, '${folderId}');" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-sm flex items-center gap-x-2">
         <i class="fa-solid fa-download"></i> <span>Exporter tout</span>
     </button>
-    <button onclick="importPDFToFolder(${projectIndex}, '${folderId}');" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl text-sm flex items-center gap-x-2">
+    <button onclick="importPDFToFolder(${projectIndex}, '${folderId}', this);" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl text-sm flex items-center gap-x-2">
         <i class="fa-solid fa-upload"></i> <span>Importer PDF</span>
     </button>
     <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 text-white rounded-2xl text-sm">Fermer</button>
 </div></div><div class="p-6 overflow-auto flex-1">${pdfsHTML}</div><div class="px-6 py-3 border-t border-zinc-800 bg-zinc-900 text-xs text-zinc-500 flex items-center justify-between"><div>Cliquez sur les ... pour plus d'options</div><button onclick="moveAllFromFolderToUnfiled(${projectIndex}, '${folderId}', this)" class="text-red-400 hover:text-red-500 text-xs">Vider → Non classés</button></div></div>`;
             document.body.appendChild(folderView);
+        }
+
+        // Importer un PDF directement dans un dossier
+        function importPDFToFolder(projectIndex, folderId, btn) {
+            addPDFToProject(projectIndex, btn, folderId);
         }
 
         function showPDFContextMenuInFolder(element, projectIndex, planId, planIndex, folderId) {

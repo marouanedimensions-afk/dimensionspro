@@ -163,14 +163,6 @@ function addPersonalTask(projectId) {
     renderMyTasks();
 }
 
-function togglePersonalTask(projectId, index, done) {
-    const personalTasks = JSON.parse(localStorage.getItem('dimensionspro_personal_tasks_' + currentProfile) || '[]');
-    let currentIndex = -1;
-    personalTasks.forEach((t, i) => { if (t.projectId === projectId) currentIndex++; if (currentIndex === index) personalTasks[i].done = done; });
-    localStorage.setItem('dimensionspro_personal_tasks_' + currentProfile, JSON.stringify(personalTasks));
-    renderMyTasks();
-}
-
 function deletePersonalTask(projectId, taskId) {
     if (!confirm("Supprimer cette tâche ?")) return;
     const personalTasks = JSON.parse(localStorage.getItem('dimensionspro_personal_tasks_' + currentProfile) || '[]');
