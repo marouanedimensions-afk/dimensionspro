@@ -1,0 +1,82 @@
+<!-- SURFACES -->
+<div id="tool-surfaces-content" class="tool-content hidden">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white">Calcul de Surfaces</h2>
+            <p class="text-zinc-400 mt-2">Calcul des surfaces + Coefficient d'Occupation du Sol (COS)</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+            <!-- Inputs -->
+            <div class="lg:col-span-3 bg-white rounded-3xl p-8 border border-zinc-200 shadow-xl text-zinc-900">
+                <h4 class="font-semibold text-lg mb-5 flex items-center gap-x-2">
+                    <i class="fa-solid fa-edit text-orange-500"></i>
+                    <span>Données du projet</span>
+                </h4>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-600 mb-1.5">Surface du terrain (m²)</label>
+                        <input type="number" id="surface-terrain" value="1200" oninput="calculateSurfaces()" 
+                               class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-5 py-3.5 text-2xl font-semibold outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-zinc-600 mb-1.5">Surface RDC (m²)</label>
+                            <input type="number" id="surface-rdc" value="450" oninput="calculateSurfaces()" 
+                                   class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-5 py-3.5 text-2xl font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-zinc-600 mb-1.5">Surface par étage (m²)</label>
+                            <input type="number" id="surface-etage" value="380" oninput="calculateSurfaces()" 
+                                   class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-5 py-3.5 text-2xl font-semibold outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-600 mb-1.5">Nombre d'étages</label>
+                        <input type="number" id="nb-etages" value="2" oninput="calculateSurfaces()" 
+                               class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-5 py-3.5 text-2xl font-semibold outline-none">
+                    </div>
+
+                    <!-- COS -->
+                    <div class="pt-4 border-t border-zinc-200">
+                        <label class="block text-sm font-semibold text-zinc-600 mb-1.5">Coefficient d'Occupation du Sol (COS) %</label>
+                        <div class="flex items-center gap-x-3">
+                            <input type="number" id="cos" value="40" step="1" oninput="calculateSurfaces()" 
+                                   class="w-32 bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-5 py-3 text-2xl font-semibold outline-none">
+                            <span class="text-xl font-bold text-zinc-500">%</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Surface constructible maximale autorisée sur le terrain</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résultats -->
+            <div class="lg:col-span-2 space-y-4">
+                <div class="bg-white rounded-3xl p-6 border border-zinc-200 shadow-xl">
+                    <div class="text-sm text-zinc-500">Surface plancher totale</div>
+                    <div id="surface-plancher" class="text-5xl font-bold text-orange-500 mt-1">1210</div>
+                    <div class="text-xs text-zinc-400 mt-1">RDC + (Étages × Surface/étage)</div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-zinc-200 shadow-xl">
+                    <div class="text-sm text-zinc-500">Surface habitable estimée</div>
+                    <div id="surface-habitable" class="text-5xl font-bold text-emerald-500 mt-1">980</div>
+                    <div class="text-xs text-zinc-400 mt-1">≈ 81% de la surface plancher</div>
+                </div>
+
+                <!-- COS Result -->
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl p-6 text-white shadow-xl">
+                    <div class="text-sm text-white/80">Surface constructible (COS)</div>
+                    <div id="surface-cos" class="text-5xl font-bold mt-1">480</div>
+                    <div class="text-xs text-white/70 mt-1">Terrain × COS%</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

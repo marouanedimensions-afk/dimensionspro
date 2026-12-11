@@ -1,0 +1,8 @@
+body { font-family: 'Inter', system_ui, sans-serif; }
+.title-font { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; }
+.glass { background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(20px); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.nav-tab.active { background-color: #f97316; color: white; }
+.tool-btn { color: #64748b; }
+.tool-btn.active { background-color: #f97316; color: white; }

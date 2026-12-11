@@ -1,0 +1,28 @@
+<!-- TAB 2: PLANIFICATION -->
+<div id="content-2" class="tab-content max-w-7xl mx-auto py-8 px-4">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="title-font text-3xl font-semibold">Planification</h1>
+            <p class="text-zinc-400">Calendrier annuel • Tâches par date</p>
+        </div>
+        <div class="flex items-center gap-x-3">
+            <button onclick="showPlanningModal()" class="px-5 py-2 bg-orange-500 text-white rounded-2xl flex items-center gap-x-2">
+                <i class="fa-solid fa-plus"></i> <span>Ajouter une tâche</span>
+            </button>
+
+            <!-- Bouton de nettoyage -->
+            <button onclick="forceCleanupPlanning()" 
+                    class="px-4 py-2 bg-zinc-700 hover:bg-red-600 text-white text-sm rounded-2xl flex items-center gap-x-2 transition-all"
+                    title="Supprimer les projets fantômes de la planification">
+                <i class="fa-solid fa-broom"></i> 
+                <span>Nettoyer</span>
+            </button>
+        </div>
+    </div>
+    <div class="flex items-center justify-center gap-x-4 mb-8">
+        <button onclick="changeYear(-1)" class="px-4 py-2 bg-zinc-800 rounded-2xl hover:bg-zinc-700"><i class="fa-solid fa-chevron-left"></i></button>
+        <span id="current-year" class="text-3xl font-bold text-orange-400">2026</span>
+        <button onclick="changeYear(1)" class="px-4 py-2 bg-zinc-800 rounded-2xl hover:bg-zinc-700"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="months-grid"></div>
+</div>

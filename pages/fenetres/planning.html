@@ -1,0 +1,49 @@
+<!-- PLANNING MODAL -->
+<div id="planning-modal" class="fixed inset-0 bg-black/90 z-[99999] hidden items-center justify-center">
+    <div class="glass rounded-3xl p-8 w-full max-w-md border border-zinc-700">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold">Ajouter un projet planifié</h3>
+            <button onclick="closePlanningModal()" class="text-zinc-400 hover:text-zinc-600"><i class="fa-solid fa-times text-2xl"></i></button>
+        </div>
+        <div class="space-y-5">
+            <div><label class="text-sm text-zinc-400">Nom du projet</label><input id="planning-project-name" type="text" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3 text-lg" placeholder="Nom du projet"></div>
+
+            <!-- Type de planification -->
+            <div>
+                <label class="text-sm text-zinc-400 mb-2 block">Planifier pour :</label>
+                <div class="flex flex-wrap gap-x-4 gap-y-1">
+                    <label class="flex items-center gap-x-2 cursor-pointer">
+                        <input type="radio" name="planning-type" value="single" checked onchange="togglePlanningType()" class="accent-orange-500">
+                        <span class="text-sm">Un seul jour</span>
+                    </label>
+                    <label class="flex items-center gap-x-2 cursor-pointer">
+                        <input type="radio" name="planning-type" value="multiple" onchange="togglePlanningType()" class="accent-orange-500">
+                        <span class="text-sm font-medium text-orange-400">Plusieurs jours</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Inputs date -->
+            <div class="grid grid-cols-3 gap-4" id="single-day-inputs">
+                <div><label class="text-sm text-zinc-400">Année</label><input id="planning-year" type="number" value="2026" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3 text-lg"></div>
+                <div><label class="text-sm text-zinc-400">Mois</label><select id="planning-month" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3 text-lg">
+                    <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option><option value="3">Avril</option>
+                    <option value="4">Mai</option><option value="5">Juin</option><option value="6">Juillet</option><option value="7">Août</option>
+                    <option value="8">Septembre</option><option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
+                </select></div>
+                <div><label class="text-sm text-zinc-400">Jour (début)</label><input id="planning-day" type="number" min="1" max="31" value="1" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3 text-lg"></div>
+            </div>
+
+            <!-- Nombre de jours -->
+            <div id="multiple-days-input" class="hidden">
+                <label class="text-sm text-zinc-400">Nombre de jours</label>
+                <input id="planning-duration" type="number" value="5" min="2" max="90" 
+                       class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3 text-lg">
+                <p class="text-xs text-orange-400 mt-1">Le projet sera ajouté pour ce nombre de jours consécutifs.</p>
+            </div>
+
+            <div><label class="text-sm text-zinc-400">Profils assignés</label><div id="planning-profiles-list" class="max-h-[150px] overflow-auto border border-zinc-700 rounded-2xl p-3 bg-zinc-900"></div></div>
+        </div>
+        <button onclick="savePlanningTask()" class="mt-8 w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-2xl">Ajouter le projet</button>
+    </div>
+</div>

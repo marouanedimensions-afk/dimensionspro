@@ -1,0 +1,70 @@
+<!-- TAB 4: MON ESPACE (Espace privé) -->
+<div id="content-4" class="tab-content max-w-7xl mx-auto py-8 px-4">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="title-font text-3xl font-semibold flex items-center gap-x-3">
+                <i class="fa-solid fa-user-secret text-orange-400"></i> 
+                Mon Espace Privé
+            </h1>
+            <p class="text-zinc-400">Notes • Rappels • Idées • Journal — Tout ce dont tu as besoin au quotidien</p>
+        </div>
+        <div class="flex gap-x-2">
+            <button onclick="addQuickNote()" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl flex items-center gap-x-2 text-sm">
+                <i class="fa-solid fa-plus"></i> <span>Note rapide</span>
+            </button>
+            <button onclick="addReminder()" class="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 text-white rounded-2xl flex items-center gap-x-2 text-sm">
+                <i class="fa-solid fa-bell"></i> <span>Rappel</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Notes -->
+        <div class="lg:col-span-2 bg-zinc-900 border border-zinc-700 rounded-3xl p-6 shadow-inner">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold text-xl flex items-center gap-x-3">
+                    <i class="fa-solid fa-sticky-note text-orange-400"></i> 
+                    <span>Bloc-notes</span>
+                </h3>
+                <button onclick="clearAllNotes()" class="text-xs px-3 py-1 text-red-400 hover:text-red-500 hover:bg-red-500/10 rounded-xl transition-all">Tout effacer</button>
+            </div>
+            <div id="myspace-notes" class="space-y-4 max-h-[420px] overflow-auto pr-2"></div>
+        </div>
+
+        <!-- Rappels -->
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-6 shadow-inner">
+            <h3 class="font-semibold text-xl mb-4 flex items-center gap-x-3">
+                <i class="fa-solid fa-clock text-orange-400"></i> 
+                <span>Rappels & Échéances</span>
+            </h3>
+            <div id="myspace-reminders" class="space-y-3 max-h-[380px] overflow-auto"></div>
+        </div>
+
+        <!-- Idées & Références -->
+        <div class="lg:col-span-2 bg-zinc-900 border border-yellow-500/20 rounded-3xl p-6 shadow-inner">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold text-xl flex items-center gap-x-3">
+                    <i class="fa-solid fa-lightbulb text-yellow-400"></i> 
+                    <span>Idées & Références</span>
+                </h3>
+                <button onclick="addIdea()" class="text-sm px-4 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-300 rounded-2xl transition-all flex items-center gap-x-2">
+                    <i class="fa-solid fa-plus text-xs"></i> <span>Ajouter une idée</span>
+                </button>
+            </div>
+            <div id="myspace-ideas" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[280px] overflow-auto"></div>
+        </div>
+
+        <!-- Journal du jour -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+            <h3 class="font-semibold text-xl mb-4 flex items-center gap-x-2">
+                <i class="fa-solid fa-book text-emerald-400"></i> Journal du jour
+            </h3>
+            <textarea id="journal-text" oninput="saveJournal()" 
+                      class="w-full h-40 bg-zinc-950 border border-zinc-700 rounded-2xl p-4 text-sm resize-y" 
+                      placeholder="Ce que j'ai fait aujourd'hui, réflexions, décisions importantes..."></textarea>
+            <div class="text-[10px] text-zinc-500 mt-1">Sauvegarde automatique</div>
+        </div>
+
+    </div>
+</div>

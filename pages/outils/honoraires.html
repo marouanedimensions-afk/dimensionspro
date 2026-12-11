@@ -1,0 +1,116 @@
+<!-- HONORAIRES - Design Sophistiqué -->
+<div id="tool-honoraires-content" class="tool-content active">
+    <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-x-3 bg-white rounded-2xl px-6 py-2 shadow-sm border border-zinc-200">
+                <i class="fa-solid fa-calculator text-orange-500 text-2xl"></i>
+                <h2 class="text-3xl font-bold text-zinc-900 tracking-tight">Calculateur d'Honoraires</h2>
+            </div>
+            <p class="text-zinc-500 mt-3 text-sm">Calcul professionnel des honoraires d'architecture et d'ingénierie</p>
+        </div>
+
+        <!-- Carte principale blanche avec texte noir -->
+        <div class="bg-white rounded-3xl shadow-2xl border border-zinc-200 p-8 text-zinc-900">
+
+            <!-- Inputs -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Budget -->
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-zinc-600 mb-2">Budget du projet (MAD)</label>
+                    <div class="relative">
+                        <input type="number" id="budget" value="500000" oninput="updateHonoraires()" 
+                               class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-6 py-4 text-4xl font-semibold text-zinc-900 outline-none">
+                        <div class="absolute right-6 top-1/2 -translate-y-1/2 text-zinc-400 text-sm font-medium">MAD</div>
+                    </div>
+                </div>
+
+                <!-- Taux d'honoraires -->
+                <div>
+                    <label class="block text-sm font-semibold text-zinc-600 mb-2">Taux d'honoraires (%)</label>
+                    <input type="number" id="taux-honoraires" value="12" step="0.5" oninput="updateHonoraires()" 
+                           class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-6 py-4 text-4xl font-semibold text-zinc-900 outline-none">
+                    <p class="text-[10px] text-zinc-500 mt-1">Taux standard au Maroc</p>
+                </div>
+
+                <!-- TVA -->
+                <div class="md:col-span-1">
+                    <label class="block text-sm font-semibold text-zinc-600 mb-2">Taux TVA (%)</label>
+                    <input type="number" id="tva" value="20" step="0.1" oninput="updateHonoraires()" 
+                           class="w-full bg-zinc-50 border border-zinc-300 focus:border-orange-500 rounded-2xl px-6 py-4 text-4xl font-semibold text-zinc-900 outline-none">
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-200 my-6"></div>
+
+            <!-- Tableau de synthèse -->
+            <div class="mb-6">
+                <h4 class="font-semibold text-zinc-700 mb-3 flex items-center gap-x-2">
+                    <i class="fa-solid fa-table text-orange-500"></i> 
+                    <span>Détail du calcul</span>
+                </h4>
+
+                <table class="w-full text-sm border border-zinc-200 rounded-2xl overflow-hidden">
+                    <thead class="bg-zinc-100">
+                        <tr>
+                            <th class="text-left px-6 py-3 font-semibold text-zinc-700">Désignation</th>
+                            <th class="text-right px-6 py-3 font-semibold text-zinc-700">Montant (MAD)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-200 text-zinc-800">
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Budget du projet</td>
+                            <td id="budget-display" class="px-6 py-4 text-right font-mono text-lg">500 000</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Honoraires calculés HT</td>
+                            <td id="honoraires-ht" class="px-6 py-4 text-right font-mono text-2xl font-semibold text-orange-600">60 000</td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="px-6 py-4 font-medium text-red-700">TVA à reverser (<span id="tva-rate-display">20</span>%)</td>
+                            <td id="tva-amount" class="px-6 py-4 text-right font-mono text-xl text-red-600">- 12 000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="bg-emerald-100 border-t-2 border-emerald-300">
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-emerald-800 text-lg">Net à percevoir (après déduction TVA)</td>
+                            <td id="honoraires-net" class="px-6 py-4 text-right font-mono text-3xl font-bold text-emerald-700">48 000</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Cartes résumé -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Honoraires HT -->
+                <div class="bg-zinc-900 text-white rounded-2xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm text-white/70">Honoraires HT</div>
+                            <div class="text-sm text-white/60">(Brut)</div>
+                        </div>
+                        <i class="fa-solid fa-file-invoice text-2xl text-white/30"></i>
+                    </div>
+                    <div id="honoraires-ht-big" class="text-5xl font-bold mt-3 tracking-tighter">60 000</div>
+                    <div class="text-xs text-white/60 mt-1">MAD</div>
+                </div>
+
+                <!-- Net à percevoir (TVA soustraite) -->
+                <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm text-white/80">Net à percevoir</div>
+                            <div class="text-sm text-white/70">(TVA soustraite)</div>
+                        </div>
+                        <i class="fa-solid fa-hand-holding-usd text-2xl text-white/40"></i>
+                    </div>
+                    <div id="honoraires-net-big" class="text-5xl font-bold mt-3 tracking-tighter">48 000</div>
+                    <div class="text-xs text-white/70 mt-1">MAD • Ce que tu gardes réellement</div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="text-center text-xs text-zinc-500 mt-4">Les honoraires sont calculés sur la base du budget du projet × taux d'honoraires</p>
+    </div>
+</div>

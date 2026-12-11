@@ -1,0 +1,19 @@
+<!-- TAB 1: PROJETS -->
+<div id="content-1" class="tab-content max-w-6xl mx-auto py-8 px-4">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="title-font text-3xl font-semibold">Gestion des Projets</h1>
+            <p class="text-zinc-400">Suivi des phases • Plans • Documents</p>
+        </div>
+        <div class="flex-1 max-w-xs mx-4">
+            <div class="relative">
+                <input type="text" id="project-search" placeholder="Rechercher un projet..." oninput="filterProjects()" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl pl-10 py-2.5 text-sm focus:outline-none focus:border-orange-500">
+                <i class="fa-solid fa-search absolute left-4 top-3 text-zinc-500"></i>
+            </div>
+        </div>
+        <button onclick="showProjectModal()" class="px-5 py-2 bg-orange-500 text-white rounded-2xl flex items-center gap-x-2">
+            <i class="fa-solid fa-plus"></i> <span>Nouveau projet</span>
+        </button>
+    </div>
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+</div>

@@ -1,0 +1,22 @@
+<!-- TAB 0: OUTILS -->
+<div id="content-0" class="tab-content active max-w-7xl mx-auto py-8 px-4">
+    <div class="flex items-center justify-center gap-x-3 mb-8 bg-zinc-900 rounded-2xl p-2 border border-zinc-800">
+        <button onclick="showTool('honoraires')" id="tool-honoraires" class="tool-btn active flex items-center gap-x-2 px-6 py-3 rounded-xl font-semibold">
+            <i class="fa-solid fa-calculator"></i> <span>Honoraires</span>
+        </button>
+        <button onclick="showTool('estimation')" id="tool-estimation" class="tool-btn flex items-center gap-x-2 px-6 py-3 rounded-xl font-semibold">
+            <i class="fa-solid fa-clipboard-list"></i> <span>Estimation</span>
+        </button>
+        <button onclick="showTool('surfaces')" id="tool-surfaces" class="tool-btn flex items-center gap-x-2 px-6 py-3 rounded-xl font-semibold">
+            <i class="fa-solid fa-ruler-combined"></i> <span>Surfaces</span>
+        </button>
+    </div>
+
+    <div id="tool-content">
+        <div data-include="pages/outils/honoraires.html"></div>
+
+        <div data-include="pages/outils/estimation.html"></div>
+
+        <div data-include="pages/outils/surfaces.html"></div>
+    </div>
+</div>

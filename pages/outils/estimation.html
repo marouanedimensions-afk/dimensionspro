@@ -1,0 +1,74 @@
+<!-- ESTIMATION MULTI-TABLEAUX -->
+<div id="tool-estimation-content" class="tool-content hidden">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex justify-between items-end mb-4">
+            <div>
+                <h2 class="text-3xl font-bold text-white">Estimation des Travaux</h2>
+                <p class="text-zinc-400 text-sm">Gérez plusieurs tableaux d'estimation</p>
+            </div>
+
+            <div class="flex items-center gap-x-3">
+                <!-- Export buttons -->
+                <button onclick="exportEstimationToPDF()" class="px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded-2xl flex items-center gap-x-2 text-sm font-medium">
+                    <i class="fa-solid fa-file-pdf"></i> 
+                    <span>PDF</span>
+                </button>
+                <button onclick="exportEstimationToExcel()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl flex items-center gap-x-2 text-sm font-medium">
+                    <i class="fa-solid fa-file-excel"></i> 
+                    <span>Excel</span>
+                </button>
+
+                <button onclick="addNewEstimation()" class="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl flex items-center gap-x-2 font-semibold">
+                    <i class="fa-solid fa-plus"></i> 
+                    <span>Nouveau tableau</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div id="estimation-tabs" class="flex items-center gap-x-1 mb-4 overflow-x-auto pb-2">
+            <!-- Tabs générés dynamiquement -->
+        </div>
+
+        <!-- Tableau actif -->
+        <div class="bg-white rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden">
+            <table class="w-full text-sm">
+                <thead class="bg-zinc-100">
+                    <tr>
+                        <th class="px-6 py-4 text-left font-semibold text-zinc-700">Désignation</th>
+                        <th class="px-4 py-4 text-center font-semibold text-zinc-700">Unité</th>
+                        <th class="px-4 py-4 text-right font-semibold text-zinc-700">Quantité</th>
+                        <th class="px-4 py-4 text-right font-semibold text-zinc-700">Prix unitaire (MAD)</th>
+                        <th class="px-6 py-4 text-right font-semibold text-zinc-700">Montant (MAD)</th>
+                        <th class="px-4 py-4 w-12"></th>
+                    </tr>
+                </thead>
+                <tbody id="estimation-body" class="divide-y divide-zinc-200 text-zinc-900">
+                    <!-- Lignes générées dynamiquement -->
+                </tbody>
+                <tfoot class="bg-emerald-600 text-white font-bold">
+                    <tr>
+                        <td colspan="4" class="px-6 py-5 text-right text-lg">TOTAL</td>
+                        <td id="estimation-total" class="px-6 py-5 text-right text-3xl font-bold">0</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="flex justify-between items-center mt-3 px-1">
+            <button onclick="addEstimationRow()" class="px-5 py-2 bg-white border border-zinc-300 hover:bg-zinc-50 text-zinc-700 rounded-2xl flex items-center gap-x-2 text-sm font-medium">
+                <i class="fa-solid fa-plus text-emerald-500"></i> 
+                <span>Ajouter une ligne</span>
+            </button>
+
+            <button onclick="deleteCurrentEstimation()" class="px-4 py-2 text-red-500 hover:text-red-600 text-sm flex items-center gap-x-2">
+                <i class="fa-solid fa-trash"></i> 
+                <span>Supprimer ce tableau</span>
+            </button>
+        </div>
+
+    </div>
+</div>
